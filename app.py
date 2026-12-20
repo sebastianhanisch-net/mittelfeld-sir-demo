@@ -81,9 +81,22 @@ angesteckt hat: $z = 1 - (1 - I_0/N)\\,e^{-R_0 z}$ (mit der Reproduktionszahl $R
 beschreibt das Mittel einer **gut durchmischten** Gruppe (jeder steckt jeden gleich wahrscheinlich an) im Grenzfall großer N. Die Demo fragt: **Wann genügt diese Gleichung für das Mittel einer Agenten-Simulation, und wann nicht?** Der Maßstab ist
 der **exakte** Unterschied (ohne Zufall gerechnet), nicht der einer Simulation mit endlich vielen Läufen.
 
-Weiter unten: die vier Experimente **🔬**, der Abschnitt **🚧 Wo die Annahmen enden** und der Expander **📐 Mathematische Formulierung**.
+Wer zuerst ohne Fachbegriffe lesen will, öffnet **💬 In einfachen Worten**. Weiter unten: die vier Experimente **🔬**, der Abschnitt **🚧 Wo die Annahmen enden** und der Expander **📐 Mathematische Formulierung**.
 """
 )
+
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/gleichung-gegen-agenten-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Die Demo stellt eine einzige **Gleichung für den Mittelwert** neben eine **Simulation**, die jeden Einzelnen verfolgt. Das Beispiel ist ein Befall in einer gut durchmischten Gruppe: Wer angesteckt ist, steckt andere an und wird später gesund. Die Gleichung nennt einen Durchschnitt. Der Rechner würfelt dagegen viele einzelne Verläufe aus, und jeder endet anders.
+
+Die Demo rechnet den Unterschied zwischen beiden **exakt**, ohne Zufall, und fragt zweitens, ob eine Simulation mit einer bestimmten Zahl von Läufen ihn **sehen** könnte. Beides ist verschieden: Mit wenigen Läufen übersieht man auch große Unterschiede, und mit genug Läufen sieht man winzige, die praktisch keine Rolle spielen. Je größer die Gruppe, desto kleiner der Unterschied, aber desto mehr Läufe braucht man, um ihn zu sehen.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/gleichung-gegen-agenten-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
 
 with st.expander("So funktioniert Gut durchmischt", expanded=True):
     st.markdown(
@@ -293,11 +306,12 @@ with st.expander("⚠️ Annahmen, Grenzen und bekannte Probleme"):
 st.markdown("---")
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/gleichung-gegen-agenten-erklaert.json, nicht von Hand ändern)
     st.markdown(
         r"""
-**Lesehilfe.** Die Gleichung rechnet mit Anteilen an $N$; die exakte Rechnung mit der Wahrscheinlichkeit jeder Endgröße; die Simulation zieht Läufe. „Unterschied“ meint immer den Unterschied des Mittels im Ausbruch.
+**Lesehilfe.** Gegeben sind die Zahl $N$ der Agenten, die Reproduktionszahl $R_0$, die Zahl $I_0$ der Anfangsinfizierten und die Ausbruchsgrenze $\theta$. Gesucht ist, ob die Gleichung für den Endanteil $z$ das Mittel der Endgröße im Ausbruch genügend genau trifft und ab wie vielen Läufen eine Simulation den Unterschied sieht.
 
-| Zeichen | Bedeutung |
+| Symbol | Bedeutung |
 |---|---|
 | $N$ | Zahl der Agenten |
 | $R_0$ | Reproduktionszahl (Ansteckungsrate je Paar $R_0/N$, Genesungsrate 1) |
@@ -308,6 +322,12 @@ with st.expander("📐 Mathematische Formulierung"):
 | $\tau$ | Zeitschritt von Tau-Leaping, Langevin und Euler |
 | $K$ | absolute Schwelle des Hybrids (Zahl gleichzeitig Angesteckter) |
 
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/gleichung-gegen-agenten-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
+    st.markdown(
+        r"""
 **Modell.** Zeitstetige Markov-Kette auf $(S, I)$: Ansteckung mit Rate $R_0 S I / N$, Genesung mit Rate $I$. Die eingebettete Kette hat bei $S$ Gesunden und $I$ Angesteckten die Ansteckungswahrscheinlichkeit
 $p = a/(a+1)$ mit $a = R_0 S/N$ (die Rate $I$ kürzt sich), die Endgröße kommt aus einer Zeilenrekursion über $S$ (Aufwand $\propto N^2$).
 
