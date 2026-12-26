@@ -316,9 +316,9 @@ Die Gipfelhöhe ist $1 - (1 + \ln R_0)/R_0$ (für $i_0 \to 0$).
 
 **Verdikt.** Genügt: $\max_\theta |m_\theta - z|/z \le$ Toleranz, mit $m_\theta$ dem exakten bedingten Mittel der Endgröße$/N$. Sichtbar: $|m_\theta - z| > 2\,\sigma_\theta/\sqrt{R\,P_\theta}$ ($R$ Läufe, $P_\theta$ Ausbruchswahrscheinlichkeit).
 
-**Literatur** (Lesestufe: Originalaufsatz; Angaben aus dem Gedächtnis, vor Veröffentlichung am Original zu prüfen): Kermack, McKendrick (1927), Proceedings of the Royal Society A 115, 700–721 (die Gleichung);
-Gillespie (2000), Journal of Chemical Physics 113, 297–306 (Langevin-Gleichung für Reaktionen); Gillespie (2001), Journal of Chemical Physics 115, 1716–1733 (Tau-Leaping). Die Zeilenrekursion der exakten
-Endgrößenverteilung ist eine eigene Rechnung dieser Demo, geprüft an Pfadaufzählung, Dreieckssystem und Agenten-Simulation (siehe README).
+**Literatur.** T. Britton, *Stochastic epidemic models: a survey* ([arXiv:0910.4443](https://arxiv.org/abs/0910.4443)): deterministisches Modell (Abschnitt 2.1), Schwellensatz und Aussterbewahrscheinlichkeit $1/R_0$ bei exponentieller Krankheitsdauer (Abschnitte 3.2 und 3.3).
+J. Ma, D. J. D. Earn, *Bulletin of Mathematical Biology* 68 (2006), 679–702: Endgrößenformel (Abschnitt 2), dort Kermack und McKendrick 1927 zugeschrieben. D. J. Higham, *SIAM Review* 50 (2008), 347–368: Gillespie-Verfahren, Tau-Leaping und
+chemische Langevin-Gleichung (Abschnitte 4 bis 6; Gillespie 2000 und 2001 hier zitiert nach Higham). Die Zeilenrekursion der exakten Endgrößenverteilung ist in dieser Demo selbst umgesetzt, geprüft an Pfadaufzählung, Dreieckssystem und Agenten-Simulation (siehe README).
         """
     )
 

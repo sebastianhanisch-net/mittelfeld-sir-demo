@@ -115,6 +115,9 @@ def test_leiter_vorgerechnet_und_live():
     assert abs(z.zeilen[1]["err"]) < 2 * z.zeilen[1]["se"] and abs(z.zeilen[2]["err"]) < 2 * z.zeilen[2]["se"]
     _in_readme("bei 0,01 ist der Fehler mit diesen 4.000 Läufen nicht von null zu trennen (Tau-Leaping {} ± {}, Euler {})".format(
         E.sci(z.zeilen[1]["err"]), E.sci(z.zeilen[1]["se"]), E.sci(z.euler_err)))
+    lv = {tau: zeilen[tau].zeilen[2] for tau in zeilen}
+    _in_readme("Langevin: {} bei Schritt 0,5, {} ± {} bei 0,2, {} ± {} bei 0,05 und {} ± {} bei 0,01".format(
+        E.sci(lv[0.5]["err"]), E.sci(lv[0.2]["err"]), E.sci(lv[0.2]["se"]), E.sci(lv[0.05]["err"]), E.sci(lv[0.05]["se"]), E.sci(lv[0.01]["err"]), E.sci(lv[0.01]["se"])))
     # „nur knapp über der Schwelle von 2 Standardfehlern“: der Euler-Fehler wäre mit diesem Standardfehler 2 bis 3 Standardfehler groß
     assert 2.0 < z.euler_err / z.zeilen[1]["se"] < 3.5
     # der Fehler des Verfahrens ist von der Größe des Euler-Fehlers (Verhältnis 1 bis 1,05 bei τ ≥ 0,2)
